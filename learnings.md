@@ -37,4 +37,52 @@
 - _T (Temperature/Time)_: Usually represents the iteration counter. As $T$ increases (decays), the algorithm moves from "wild exploration" to "precise exploitation."
 - _'o' (Omega/Shrinking Factor)_: This is a step-size regulator. Early on, 'o' is large, allowing the birds to make massive leaps across the map. As the algorithm nears the end, 'o' shrinks, forcing the birds to make tiny, precise movements. It’s like a camera lens slowly coming into focus.
 
-10. 
+10. The No Free Lunch (NFL) Theorem
+- No single algorithm outperforms all others across all optimization problems. This is the fundamental justification for developing new algorithms like PKO — each algorithm may be better suited to certain problem landscapes.
+
+11. Monocular vision?
+- While many predators (like owls) have binocular vision (both eyes focused forward for depth perception), the Pied Kingfisher uses monocular vision during its Canvassing (Exploration) phase to maximize its field of view.
+
+12. what is bill-first?
+- In Optimization theory, this is often called Fast Convergence.
+- In the Pied Kingfisher Optimizer (PKO), bill-first is the mathematical representation of the bird’s high-speed transition from the air into the water.
+
+13. Behavior & its Algorithmic mapping
+- ![alt text](image-1.png)
+
+14. PKO is population-based. The algorithm is stochastic.
+
+15. Parameter & their Meaning and Impact
+- __N (Popsize)__ : Population size. Number of kingfisher agents. Default: 50. More agents → better exploration but higher cost.
+
+- __MaxIter (T)__ : Maximum number of iterations. Default: 1000. Controls how long the algorithm runs.
+
+- __Dim__ : Dimensionality of the problem. Number of decision variables.
+
+- __LB / UB__ : Lower and upper bounds of the search space per dimension.
+
+- __BF (Beating Factor)__ : Controls the pace of T-parameter decay in hovering/perching. Set to 8 (empirically optimal). Higher BF → slower transition from exploration to exploitation.
+
+- __PEmax / PEmin__ : Predatory Efficiency bounds (0.5 and 0, respectively). Controls how often the commensalism phase activates across iterations.
+
+- __0.8 threshold__ : In the main loop, rand < 0.8 triggers exploration; else triggers exploitation. An 80/20 split favoring exploration.
+
+- __0.5 threshold__ : Inside exploration, rand < 0.5 → Hovering (uses beating rate T); else → Perching (uses crest angle T).
+
+16. $HA$ (Hunting Ability)
+- This is a ratio of fitnesses ($Fitness_{i} / Best\_Fitness$). If a bird is far away from the "fish" (high fitness/error), $HA$ becomes larger, mathematically "forcing" the bird to dive harder and faster toward the optimum.
+
+17. $\sigma$ (The Decaying Factor)
+- As you noted earlier, "$\sigma$ shrinks." In the diving phase, $\sigma$ controls the narrowing of the search. As the bird gets closer to the water (lower $T$), the "spray" or randomness of the dive decreases so it hits the exact coordinate bill-first.
+
+18. Types of __benchmark functions__
+
+- __Unimodal (F1, F3)__: Single global optimum. No local optima. Tests _EXPLOITATION_ ability. If an algo does badly here, its local search is weak.
+- __Multimodal (F4–F10)__: Many local optima, one global optimum. Tests _EXPLORATION_ and local optima avoidance.
+- __Hybrid (F11–F20)__: Combination of multiple function types. More realistic. Tests balance between exploration and exploitation.
+- __Composition (F21–F30)__: Compose multiple functions with rotation and shifts. Hardest category. Realistic complex landscapes.
+
+19. "PKO ranked 2nd only to LSHADE-cnEpSin (CEC-2017 competition winner)"
+- Being Near-State-of-the-Art (N-SOTA) means an algorithm or system performs remarkably close to the absolute best currently available in the world, but it might prioritize other factors—like speed, simplicity, or reliability—over that final 1% of accuracy.
+
+20. 
