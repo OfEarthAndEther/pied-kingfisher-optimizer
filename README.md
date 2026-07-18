@@ -1,7 +1,5 @@
 # ACPKO : Adaptive Crest Pied Kingfisher Optimizer
 
-An adaptive, bio-inspired enhancement of the **Pied Kingfisher Optimizer (PKO)**, developed as an Artificial Intelligence project.
-
 PKO models the multi-phase hunting strategy of the pied kingfisher (_Ceryle rudis_) — perching, hovering, diving, and cooperative foraging with Eurasian otters. ACPKO keeps that biological metaphor intact but fixes several structural weak points in the original formulation: a frozen crest angle, unbounded fitness-ratio terms, a commensalism phase that silently wastes evaluations, and a lack of any stagnation-recovery mechanism.
 
 Full write-up: [`docs/ACPKO.pdf`](docs/ACPKO.pdf) (project report, CEC2014/2017/2020/2022 + 12 engineering-design benchmarks).
