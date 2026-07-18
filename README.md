@@ -1,4 +1,4 @@
-# ACPKO — Adaptive Crest Pied Kingfisher Optimizer
+# ACPKO : Adaptive Crest Pied Kingfisher Optimizer
 
 An adaptive, bio-inspired enhancement of the **Pied Kingfisher Optimizer (PKO)**, developed as an Artificial Intelligence project.
 
