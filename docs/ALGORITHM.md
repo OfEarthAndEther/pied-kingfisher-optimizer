@@ -1,4 +1,4 @@
-# ACPKO — Algorithm Reference
+# ACPKO: Algorithm Reference
 
 This document walks through the mathematical model of the original PKO, the limitations that motivated ACPKO, and the closed-form update rules for each of ACPKO's seven modifications. It's a condensed, implementation-oriented version of Sections 2–4 of `docs/ACPKO.pdf`; read the PDF for the full derivations, biological grounding, and benchmark methodology.
 
@@ -20,14 +20,14 @@ alpha = 2*randn(1, Dim) - 1
 ```
 `j` is a randomly chosen partner agent.
 
-**Perching** — `T` depends on a crest angle drawn *once*, before the run starts, and held fixed thereafter:
+**Perching**, where `T` depends on a crest angle drawn once before the run starts and held fixed thereafter:
 
 ```
 T = (e - exp(((t-1)/MaxIter)^(1/BF))) * cos(Crest_angles)
 Crest_angles = 2*pi*rand     [fixed at initialisation, BF = 8]
 ```
 
-**Hovering** — `T` comes from a relative fitness ratio:
+**Hovering**, where `T` is determined by a relative fitness ratio:
 
 ```
 beating_rate = rand * (Fitness(j) / Fitness(i))
@@ -57,16 +57,16 @@ X_i(t+1) = X_m(t) + o*alpha.*|X_i(t) - X_n(t)|   if r > 1-PE
 | # | Issue | Root cause |
 |---|---|---|
 | 3.1 | Uneven initial coverage | Pure uniform random placement leaves regions of a high-dimensional search space unsampled |
-| 3.2 | Frozen crest angle | `Crest_angles` is drawn once and reused for every iteration — a single unlucky draw near π/2 suppresses perching for the whole run |
+| 3.2 | Frozen crest angle | `Crest_angles` is drawn once and reused for every iteration; a single poor draw near π/2 suppresses perching for the entire run |
 | 3.3 | Unbounded fitness ratios | `beating_rate` and `HA` diverge as `Fitness(i) → 0`, or before `Best_fitness` is well established, throwing agents outside the search bounds |
 | 3.4 | Inactive commensalism branch | The else-branch just returns `X_i(t)` unchanged but still consumes an evaluation; this branch fires with probability rising from 50% → 100% as `t → MaxIter` |
-| 3.5 | No stagnation recovery | Nothing detects convergence to a deceptive local optimum — the algorithm just burns the remaining budget near it |
+| 3.5 | No stagnation recovery | Nothing detects convergence to a deceptive local optimum; the algorithm continues to expend the remaining budget near it |
 
 ## 3. ACPKO modifications
 
 ### 3.1 Tent-chaos initialisation + Gaussian jitter + OBL
 
-**Rationale.** A kingfisher starts from vantage points it already knows are productive — chaotic-sequence initialisation is the numerical analogue of that prior knowledge, giving more even coverage than pure random placement.
+**Rationale.** A kingfisher starts from vantage points it already knows are productive. Chaotic-sequence initialization is the numerical analogue of that prior knowledge, giving more even coverage than pure random placement.
 
 ```
 Y_{k+1} = 2*Y_k            if 0 <= Y_k <= 0.5
@@ -79,7 +79,7 @@ Gaussian jitter removes directional bias on rotated benchmarks:
 col = clip(col + 0.01*randn(N,1), 0, 1)
 ```
 
-Opposition-Based Learning then doubles the candidate set for free — for every agent, evaluate its opposite and keep whichever is better:
+Opposition-Based Learning then doubles the candidate set without additional function evaluations. For every agent, its opposite is evaluated, and the better solution is retained:
 ```
 X_opp = (LB + UB) - X_i
 X_i <- X_i     if f(X_i) <= f(X_opp)
@@ -88,7 +88,7 @@ X_i <- X_i     if f(X_i) <= f(X_opp)
 
 ### 3.2 Adaptive crest angle
 
-**Rationale.** A perching kingfisher sweeps its scan angle to cover the arc beneath it — broad early in a hunt, narrowing once it locks onto a productive patch.
+**Rationale.** A perching kingfisher sweeps its scan angle to cover the arc beneath it. This scan is broad early in a hunt and narrows once it locks onto a productive patch.
 
 ```
 crest_base    = 2*pi * (t / MaxIter)
@@ -99,7 +99,7 @@ At `t=1`: `cos(Crest_angles) ≈ 1` → max exploration. At `t=MaxIter/2`: `cos 
 
 ### 3.3 Decaying Lévy-flight perturbation in perching
 
-**Rationale.** Foraging animals working patchy resources move in Lévy-flight patterns — many short hops, occasional long jumps to a new area. Mantegna's algorithm (`beta = 1.5`) generates the step:
+**Rationale.** Foraging animals working patchy resources move in Lévy-flight patterns, which consist of many short hops and occasional long jumps to a new area. Mantegna's algorithm (`beta = 1.5`) generates the step:
 
 ```
 sigma = ( Gamma(1+beta)*sin(pi*beta/2) / (Gamma((1+beta)/2)*beta*2^((beta-1)/2)) ) ^ (1/beta)
@@ -115,7 +115,7 @@ X_1(i) = X(i) + alpha*T*(X(j) - X(i)) + levy_scale * Levy_step * range
 
 ### 3.4 Clamped beating rate (hovering)
 
-**Rationale.** Wingbeat frequency is bounded by muscle and aerodynamics — the fitness ratio gets the same physical ceiling.
+**Rationale.** Wingbeat frequency is bounded by muscle capacity and aerodynamics; the fitness ratio is similarly constrained by a physical ceiling.
 
 ```
 beating_rate = rand * min(Fitness(j)/Fitness(i), 2.0)
@@ -141,7 +141,7 @@ X_comm = X_r1 + o*alpha.*|X_i - X_r2|              if rand > (1-PE)
 
 ### 3.7 Cauchy stagnation mutation
 
-**Rationale.** A kingfisher that's spent too long at an unproductive perch eventually relocates — sometimes kilometres away.
+**Rationale.** A kingfisher that has spent too long at an unproductive perch eventually relocates, sometimes kilometers away.
 
 Trigger: `var(best_history[t-49 : t]) < 1e-14` for 50 consecutive iterations.
 
@@ -154,16 +154,16 @@ The quadratic decay keeps perturbations large enough to escape early local optim
 
 ## 4. Modification → MATLAB source map
 
-All 7 modifications were implemented and are what produced the CEC2014/2017/2020 and engineering-problem results in `docs/ACPKO.pdf` — see [`docs/PROJECT_LOG.md`](PROJECT_LOG.md) for the build history. The table below is about **this repo specifically**: the CEC2014-only ablation subset (`PKO.m` / `ACPKO.m` / `ACPKO2.m`) currently checked in only carries three of the seven.
+All seven modifications were implemented and produced the CEC2014/2017/2020 and engineering-problem results presented in `docs/ACPKO.pdf` (refer to [`docs/PROJECT_LOG.md`](PROJECT_LOG.md) for the build history). The table below describes this repository specifically: the ablation subset (`PKO.m` / `ACPKO.m` / `ACPKO2.m`) currently integrated in `CEC2014/` and `CEC2017/` carries only three of the seven modifications.
 
 | Modification | In this repo's `ACPKO.m` / `ACPKO2.m`? |
 |---|---|
-| 3.1 Tent-chaos init + OBL | Not in this subset — implemented in the full `CEC2020/` project, not yet added here |
+| 3.1 Tent-chaos init + OBL | Not in this subset; implemented in the full `CEC2020/` project, not yet added here |
 | 3.2 Adaptive crest angle | ✅ `ACPKO.m`, `ACPKO2.m` (Change 1) |
-| 3.3 Lévy-flight perching | Not in this subset — implemented in the full `CEC2020/` project, not yet added here |
+| 3.3 Lévy-flight perching | Not in this subset; implemented in the full `CEC2020/` project, not yet added here |
 | 3.4 Clamped beating rate | ✅ `ACPKO.m`, `ACPKO2.m` (Change 2a) |
 | 3.5 Clamped hunting ability | ✅ `ACPKO.m`, `ACPKO2.m` (Change 2b) |
 | 3.6 Adaptive commensalism restart | ✅ `ACPKO2.m` only (Change 3) |
-| 3.7 Cauchy stagnation mutation | Not in this subset — implemented in the full `CEC2020/` project, not yet added here |
+| 3.7 Cauchy stagnation mutation | Not in this subset; implemented in the full `CEC2020/` project, not yet added here |
 
 See the [Roadmap section in the main README](../README.md#roadmap) for what's needed to bring the full project into this repo.

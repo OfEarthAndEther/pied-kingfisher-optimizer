@@ -5,7 +5,7 @@ This repository contains three independent benchmark suites normalized into stan
 ---
 
 ## 📦 Git Large File Storage (LFS) Note
-Large binary assets—such as benchmark datasets (`.mat` files), zipped archives (`.zip`), and compiled binaries (`.mexw64`/`.mexa64`)—are configured to be tracked via **Git LFS** per our `.gitattributes` configuration. If cloning this repository, make sure you have Git LFS installed:
+Large binary assets, such as benchmark datasets (`.mat` files), zipped archives (`.zip`), and compiled binaries (`.mexw64`/`.mexa64`), are configured to be tracked via **Git LFS** per our `.gitattributes` configuration. If cloning this repository, make sure you have Git LFS installed:
 ```bash
 git lfs install
 git lfs pull

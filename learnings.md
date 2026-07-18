@@ -16,13 +16,13 @@
 - In PKO: This represents the global search phase. The algorithm explores the entire search space to identify promising regions before "committing" its resources (the population of search agents) to a specific local spot.
 
 5. Perching (Hovering)
-- Pied Kingfishers are famous for their ability to hover mid-air—stationary—while tracking fish.
+- Pied Kingfishers are famous for their ability to hover stationary mid-air while tracking fish.
 - The Nuance: While "perching" usually implies sitting on a branch, in PKO context, it often refers to the hovering state where the bird stays in a fixed $(x, y)$ coordinate while adjusting its height or focus.
 - In PKO: This acts as a mathematical transition. It allows the algorithm to refine its position slightly without jumping to a completely new area, maintaining a "lock" on a potential solution.
 
 6. Commensalism (with Eurasian Otters)
 - This is a biological term where one organism benefits while the other is neither helped nor harmed.
-- This is one of the most interesting "social" components of PKO. In nature, Pied Kingfishers are often observed following Eurasian otters. As the otters swim and hunt, they flush fish toward the surface—making them easy targets for the kingfisher.
+- This is one of the most interesting "social" components of PKO. In nature, Pied Kingfishers are often observed following Eurasian otters. As the otters swim and hunt, they flush fish toward the surface, making them easy targets for the kingfisher.
 
 7. Beating Factor ($B=8$)
 - This refers to a specific behavior where the bird beats its prey against a branch to stun it or break bones before swallowing.
@@ -38,7 +38,7 @@
 - _'o' (Omega/Shrinking Factor)_: This is a step-size regulator. Early on, 'o' is large, allowing the birds to make massive leaps across the map. As the algorithm nears the end, 'o' shrinks, forcing the birds to make tiny, precise movements. It’s like a camera lens slowly coming into focus.
 
 10. The No Free Lunch (NFL) Theorem
-- No single algorithm outperforms all others across all optimization problems. This is the fundamental justification for developing new algorithms like PKO — each algorithm may be better suited to certain problem landscapes.
+- No single algorithm outperforms all others across all optimization problems. This is the fundamental justification for developing new algorithms like PKO; each algorithm may be better suited to certain problem landscapes.
 
 11. Monocular vision?
 - While many predators (like owls) have binocular vision (both eyes focused forward for depth perception), the Pied Kingfisher uses monocular vision during its Canvassing (Exploration) phase to maximize its field of view.
@@ -83,6 +83,6 @@
 - __Composition (F21–F30)__: Compose multiple functions with rotation and shifts. Hardest category. Realistic complex landscapes.
 
 19. "PKO ranked 2nd only to LSHADE-cnEpSin (CEC-2017 competition winner)"
-- Being Near-State-of-the-Art (N-SOTA) means an algorithm or system performs remarkably close to the absolute best currently available in the world, but it might prioritize other factors—like speed, simplicity, or reliability—over that final 1% of accuracy.
+- Being Near-State-of-the-Art (N-SOTA) means an algorithm or system performs remarkably close to the absolute best currently available in the world, but it might prioritize other factors, such as speed, simplicity, or reliability, over that final 1% of accuracy.
 
 20. 

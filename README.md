@@ -1,6 +1,6 @@
 # ACPKO : Adaptive Crest Pied Kingfisher Optimizer
 
-PKO models the multi-phase hunting strategy of the pied kingfisher (*Ceryle rudis*) — perching, hovering, diving, and cooperative foraging with Eurasian otters. ACPKO keeps that biological metaphor intact but fixes several structural weak points in the original formulation: a frozen crest angle, unbounded fitness-ratio terms, a commensalism phase that silently wastes evaluations, and a lack of any stagnation-recovery mechanism.
+PKO models the multi-phase hunting strategy of the pied kingfisher (*Ceryle rudis*), which includes perching, hovering, diving, and cooperative foraging with Eurasian otters. ACPKO keeps that biological metaphor intact but fixes several structural weak points in the original formulation: a frozen crest angle, unbounded fitness-ratio terms, a commensalism phase that silently wastes evaluations, and a lack of any stagnation-recovery mechanism.
 
 Full write-up: [`docs/ACPKO.pdf`](docs/ACPKO.pdf) (project report, CEC2014/2017/2020/2022 + 12 engineering-design benchmarks).
 
@@ -22,32 +22,32 @@ The original PKO has four known weak points, detailed in [`docs/ALGORITHM.md`](d
 
 Seven modifications, each with a biological rationale and a closed-form update rule (see [`docs/ALGORITHM.md`](docs/ALGORITHM.md) for the full derivations):
 
-1. **Tent-chaos initialisation + Gaussian jitter + Opposition-Based Learning (OBL)** — better initial coverage than uniform random placement.
-2. **Adaptive crest angle** — sweeps linearly `0 → 2π` over the run instead of being frozen at a single random draw.
-3. **Decaying Lévy-flight perturbation in perching** — Mantegna-algorithm steps layered onto the perching update, scaled down as the run progresses.
-4. **Clamped beating rate** (hovering) — `min(rand · Fitness(j)/Fitness(i), 2.0)`.
-5. **Clamped hunting ability** (diving) — `min(rand · Fitness(i)/Best_fitness, 2.0)`.
-6. **Adaptive commensalism restart** — replaces the idle else-branch with a global random restart or a guided perturbation near the current best.
-7. **Cauchy stagnation mutation** — triggers when `var(best_history[t-49:t]) < 1e-14` for 50 consecutive iterations, applying a decaying Cauchy-distributed jump to escape the local optimum.
+1. **Tent-chaos initialization + Gaussian jitter + Opposition-Based Learning (OBL)**, providing improved initial coverage compared to uniform random placement.
+2. **Adaptive crest angle**, which sweeps linearly `0 → 2π` over the run instead of being frozen at a single random draw.
+3. **Decaying Lévy-flight perturbation in perching**, applying Mantegna-algorithm steps layered onto the perching update and scaling them down as the run progresses.
+4. **Clamped beating rate** (hovering), defined as `min(rand · Fitness(j)/Fitness(i), 2.0)`.
+5. **Clamped hunting ability** (diving), defined as `min(rand · Fitness(i)/Best_fitness, 2.0)`.
+6. **Adaptive commensalism restart**, which replaces the idle else-branch with a global random restart or a guided perturbation near the current best.
+7. **Cauchy stagnation mutation**, which triggers when `var(best_history[t-49:t]) < 1e-14` for 50 consecutive iterations, applying a decaying Cauchy-distributed jump to escape the local optimum.
 
 ## What's actually in this repository
 
 This repository normalizes the codebases and benchmark suites into three sibling directories:
 
-1. **`CEC2014/`** — Staged ablation implementation isolating the effect of individual modifications:
+1. **`CEC2014/`**, which contains a staged ablation implementation to isolate the effects of individual modifications:
    - `PKO.m`: Baseline PKO, unmodified, as published.
    - `ACPKO.m`: Change 2 (adaptive crest angle) + Change 4/5 (clamped beating rate & hunting ability).
    - `ACPKO2.m`: Everything in `ACPKO.m` **plus** Change 6 (adaptive commensalism restart).
    - `Initialization.m`: Shared uniform-random population initialiser.
-   - `main.m`: Experiment runner — PKO vs. ACPKO vs. ACPKO2 on CEC2014 (F1–F30).
+   - `main.m`: Experiment runner comparing PKO, ACPKO, and ACPKO2 on CEC2014 (F1–F30).
    - `cec14_func.cpp`: CEC2014 benchmark function suite (MEX source).
    - `raw_data/`: Saved `.mat` results per algorithm (50 runs each).
-2. **`CEC2017/`** — Newly added CEC2017 test suite:
+2. **`CEC2017/`**, representing the newly added CEC2017 test suite:
    - `cec17_func.cpp`: MEX source code for CEC2017.
    - `input_data/`: Text files containing shift, rotate, and shuffle data.
    - `main.m`: Driver updated to correctly execute `cec17_func`.
    - Algorithm solvers (`PKO.m`, `ACPKO.m`, `ACPKO2.m`, `Initialization.m`).
-3. **`CEC2020/`** — Renamed and normalized folder for the CEC2020 benchmark:
+3. **`CEC2020/`**, a renamed and normalized directory for the CEC2020 benchmark:
    - `cec20_func.cpp` and precompiled Windows MEX binary `cec20_func.mexw64`.
    - `input_data/`: Zipped shift/rotation matrices.
    - `main.m`: Driver executing PKO.
@@ -99,9 +99,8 @@ Full tables in [`docs/RESULTS.md`](docs/RESULTS.md).
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/<your-username>/ACPKO.git
+   git clone https://github.com/OfEarthAndEther/pied-kingfisher-optimizer.git
    ```
-   *(Replace `<your-username>` with your actual GitHub username)*
 
 2. **Navigate and Compile:**
    Open MATLAB and navigate to the directory of the suite you wish to run (e.g. `CEC2014/` or `CEC2017/`).
@@ -123,7 +122,7 @@ For more details on customization, running specific suites, or analyzing raw dat
 
 ## Roadmap
 
-All 7 modifications and the full CEC2014/2017/2020 + engineering-problem benchmarking are already done — see [`docs/PROJECT_LOG.md`](docs/PROJECT_LOG.md). What's left is getting the rest of the files integrated; the exact file-by-file checklist is in [`docs/STRUCTURE.md`](docs/STRUCTURE.md).
+All seven modifications and the full CEC2014/2017/2020 and engineering-problem benchmarking are complete (refer to [`docs/PROJECT_LOG.md`](docs/PROJECT_LOG.md)). The remaining tasks involve integrating the rest of the files, with the file-by-file checklist detailed in [`docs/STRUCTURE.md`](docs/STRUCTURE.md).
 
 ## References
 

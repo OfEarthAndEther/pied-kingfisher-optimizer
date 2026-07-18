@@ -1,10 +1,10 @@
-# Repository Structure — What's In, What's Missing
+# Repository Structure: What's In, What's Missing
 
 This is the target layout for the full project. Status markers:
 
-- ✅ **In this package** — normalized and ready in the repository
-- 🟡 **Add from your local system** — described in the project log, not yet in this package
-- ❓ **Inferred name** — path or name remains to be confirmed
+- ✅ **In this package**, normalized and ready in the repository
+- 🟡 **Add from your local system**, described in the project log, not yet in this package
+- ❓ **Inferred name**, where the path or name remains to be confirmed
 
 ---
 
