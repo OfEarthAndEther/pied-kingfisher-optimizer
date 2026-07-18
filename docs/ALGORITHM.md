@@ -158,12 +158,12 @@ All 7 modifications were implemented and are what produced the CEC2014/2017/2020
 
 | Modification | In this repo's `ACPKO.m` / `ACPKO2.m`? |
 |---|---|
-| 3.1 Tent-chaos init + OBL | Not in this subset — implemented in the full `AI_CEC2020/` project, not yet added here |
+| 3.1 Tent-chaos init + OBL | Not in this subset — implemented in the full `CEC2020/` project, not yet added here |
 | 3.2 Adaptive crest angle | ✅ `ACPKO.m`, `ACPKO2.m` (Change 1) |
-| 3.3 Lévy-flight perching | Not in this subset — implemented in the full `AI_CEC2020/` project, not yet added here |
+| 3.3 Lévy-flight perching | Not in this subset — implemented in the full `CEC2020/` project, not yet added here |
 | 3.4 Clamped beating rate | ✅ `ACPKO.m`, `ACPKO2.m` (Change 2a) |
 | 3.5 Clamped hunting ability | ✅ `ACPKO.m`, `ACPKO2.m` (Change 2b) |
 | 3.6 Adaptive commensalism restart | ✅ `ACPKO2.m` only (Change 3) |
-| 3.7 Cauchy stagnation mutation | Not in this subset — implemented in the full `AI_CEC2020/` project, not yet added here |
+| 3.7 Cauchy stagnation mutation | Not in this subset — implemented in the full `CEC2020/` project, not yet added here |
 
 See the [Roadmap section in the main README](../README.md#roadmap) for what's needed to bring the full project into this repo.
